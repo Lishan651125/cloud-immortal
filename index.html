@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>雲上仙境 · 凌霄山</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15272c;color:#fff9e9;font:16px "Noto Serif TC","PMingLiU",serif;user-select:none;overflow:hidden}
+canvas,.shade{position:fixed;inset:0;width:100%;height:100%;touch-action:none}canvas{cursor:grab}canvas:active{cursor:grabbing}
+.shade{pointer-events:none;background:linear-gradient(#0d1d29a6,transparent 18%,transparent 68%,#081922ab),radial-gradient(ellipse,transparent 59%,#17192030);box-shadow:inset 0 0 65px #12232c21}
+header,footer,nav,.row,button,.brand,.tools{display:flex;align-items:center}header,footer{position:fixed;left:3.2%;right:3.2%;justify-content:space-between;pointer-events:none;text-shadow:0 2px 6px #17212688}header{top:30px}footer{bottom:32px}
+.brand{font:bold 34px DFKai-SB,"Noto Serif TC",serif;letter-spacing:5px}
+.seal{font:14px DFKai-SB,serif;background:#a53524;outline:1px solid #ffddb2;outline-offset:-3px;padding:5px 4px;letter-spacing:0;writing-mode:vertical-rl;transform:rotate(-4deg);margin-right:14px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;justify-content:center;gap:9px;pointer-events:auto;transition:.25s;background:none}button:hover,button:focus-visible{background:#182c33c9;color:#ffe2a8}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.tools{gap:11px}.tools button,#help{border-radius:50%;background:#11283075;border:1px solid #ffefc68c;width:42px;height:42px;backdrop-filter:blur(8px)}.tools button:hover,#help:hover{background:#172829cb}.tools .on{color:#ffd38e}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:#0c2026c9;backdrop-filter:blur(13px);border:1px solid #ebce926b;border-radius:40px;padding:5px;box-shadow:0 4px 22px #1019253b}
+nav button{border-radius:26px;width:113px;height:45px;letter-spacing:3px;white-space:nowrap}nav button.active{background:linear-gradient(125deg,#fff1cb,#dfbc83);color:#32291e;font-weight:bold}
+#place{letter-spacing:4px;font-size:19px;gap:12px}#place svg{color:#ffe3ab;width:25px;height:25px}
+#help{font:italic 22px Georgia}#tips{font:13px "Microsoft JhengHei",sans-serif;gap:12px}
+dialog{width:min(390px,92vw);border:1px solid #d2b684;border-radius:15px;background:#102529ed;color:#fff7e5;padding:26px 30px;backdrop-filter:blur(16px)}dialog::backdrop{background:#08161f66}
+h2{margin:0 0 20px;letter-spacing:4px;font-size:22px}dialog p{display:flex;justify-content:space-between;font:15px "Microsoft JhengHei",sans-serif}b{color:#eed19a;font:15px Georgia,"Microsoft JhengHei"}dialog button{padding:10px;border:1px solid #d2b684;border-radius:22px;width:100%;margin-top:26px}
+#notice{position:fixed;top:19%;left:50%;transform:translateX(-50%);padding:9px 19px;background:#12222ad1;border-radius:24px;transition:.35s;opacity:0;white-space:nowrap;font:14px "Microsoft JhengHei"}
+#mobile{display:none;position:fixed;inset:auto 18px 113px;justify-content:space-between;align-items:center;pointer-events:none}
+#stick,#mobile button{pointer-events:auto;touch-action:none;border-radius:50%;background:#17252c70;border:1px solid #ffe8b891;width:45px;height:45px;margin:5px}#stick{width:87px;height:87px;display:grid;place-items:center}#stick i{width:36px;height:36px;background:#ffedcbb3;border-radius:50%}
+@media(pointer:coarse){#mobile{display:flex}#tips span{display:none}}
+@media(max-width:860px){#tips span{display:none}nav button{width:95px}#place{font-size:16px}}
+@media(max-width:680px){header{top:19px}.brand{font-size:23px;letter-spacing:1px}.seal{font-size:11px;margin-right:7px}.tools{gap:5px}.tools button,#help{width:34px;height:34px}footer{bottom:88px}nav{bottom:16px}#mobile{bottom:135px}#place{font-size:14px}svg{width:18px}}
+</style>
+<style>
+:root{--brass:#e5bd78;--rice:#fff0c8;--ink:#121e27}
+svg{stroke-width:1.6}
+.brand{position:relative;gap:9px;font-size:36px;letter-spacing:4px;color:var(--rice);text-shadow:0 2px 5px #120c08}
+.brand .seal{margin:0 0 0 2px}
+.brand:after{content:"";position:absolute;left:6px;right:2px;bottom:-7px;height:1px;background:linear-gradient(90deg,transparent,#edcc89,transparent)}
+.tools{gap:17px}
+.tools button,#help,nav button{position:relative;isolation:isolate;overflow:visible;backdrop-filter:none}
+.tools button,#help{width:48px;height:48px;border:1px solid #a87940;outline:1px solid #f8d78c;outline-offset:-4px;background:radial-gradient(#30414a,#101925 68%);color:var(--rice);box-shadow:0 0 0 2px #191414b3,0 4px 10px #080c1699}
+.tools button:before,#help:before{content:"";position:absolute;width:5px;height:5px;background:#d99b4c;transform:rotate(45deg);top:-3px;box-shadow:33px 33px #dfb66c,33px 0 #dfb66c,0 33px #dfb66c}
+.tools button[data-label]:after{content:attr(data-label);position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);white-space:nowrap;font:12px DFKai-SB,"Noto Serif TC",serif;letter-spacing:1px;color:#ffebc4;background:#0d1a24b8;border:1px solid #c99d5a70;border-radius:10px;padding:1px 6px;pointer-events:none;text-shadow:0 1px 2px #000}
+@media(max-width:680px){.tools button[data-label]:after{display:none}}
+.tools button:hover,#help:hover,.tools button.on{background:radial-gradient(#aa4326,#611e19);color:#ffdf8d}
+.tools svg,#help svg{width:30px;height:30px}
+.hanging{pointer-events:none;position:absolute;top:100%;width:39px;height:87px;display:flex;align-items:center;flex-direction:column;filter:drop-shadow(1px 2px 2px #1f0b01)}
+.hanging svg{width:37px;height:37px;color:#ed5939;stroke-width:2.25;margin:-4px 0 -3px}
+.hanging:before{content:"";height:11px;border-left:2px solid #c89a54}
+.hanging:after{content:"";height:43px;width:11px;background:linear-gradient(#ffd67c 0 13%,#a4271a 13% 20%,#f8c574 20% 26%,transparent 26%),repeating-linear-gradient(90deg,#c43b27 0 2px,#f78d51 2px 3px);clip-path:polygon(27% 0,73% 0,80% 20%,99% 94%,66% 90%,50% 100%,0 91%,21% 20%)}
+nav{border-radius:4px;border-color:#f1cb88;outline:1px solid #8e673b;outline-offset:3px;padding:4px 9px;gap:6px;background:linear-gradient(180deg,#24313aef,#0e171ff5);bottom:31px}
+nav:before,nav:after{content:"";position:absolute;width:30px;height:30px;transform:rotate(45deg);background:radial-gradient(#e6b668 9%,#692919 12% 24%,#f8da94 26% 30%,#1c2931 32% 54%,#c89b53 55% 58%,#161e24 60%);border:1px solid var(--brass);z-index:-1}
+nav:before{left:-16px}nav:after{right:-16px}
+nav button{width:118px;height:48px;color:var(--rice);border-radius:0;font-weight:bold;font-size:18px;font-family:DFKai-SB,serif;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+nav button.active{color:#ffedbf;background:radial-gradient(ellipse,#a54328,#702019);box-shadow:inset 0 0 0 1px #edc179,inset 0 0 0 4px #77271b,inset 0 0 0 5px #d09b57}
+nav button svg,#place svg{width:32px;height:32px;color:#f6d79a}
+nav button:hover{background-color:#704025}
+#place{padding:3px 16px 3px 5px;font:21px DFKai-SB,serif;color:var(--rice);border-block:1px solid #d6ac6877;background:linear-gradient(90deg,transparent,#162129ce,transparent)}
+#tips span{color:#ffebc9;text-shadow:0 1px 3px black}
+#helpBook{inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:none;border-radius:0;padding:0;box-shadow:none;background:transparent;backdrop-filter:none;outline:none;color:#5f391d;font-family:"DFKai-SB","KaiTi","Noto Serif TC","PMingLiU",serif;user-select:none}
+#helpBook[open]{display:grid;place-items:center}
+#helpBook::backdrop{background:#09141cc2;backdrop-filter:none}
+body:has(#helpBook[open])>:not(canvas,#helpBook){display:none!important}
+#helpBook button{font:inherit;color:inherit;padding:0;margin:0;width:auto;gap:0;background:none;border:none;box-shadow:none;transition:color .15s,filter .15s}
+#helpBook button:is(:hover,:focus-visible){filter:brightness(1.14);color:#a03720}
+#helpBook .folio{width:min(79vw,139vh,1140px);aspect-ratio:1.79;position:relative;container-type:inline-size;isolation:isolate;filter:drop-shadow(0 1.5vw 2vw #04070688)}
+#helpBook .leaves{position:absolute;inset:0;display:flex;background:linear-gradient(to right,#b75d30,#6a2b1a 5%,#78250e 48%,#35160d 50%,#78250e 52%,#6a2b1a 95%,#b75d30);border:1px solid #efaf65;border-radius:1.3% / 3%;padding:0 1.4% 1%;box-shadow:inset 0 0 0 .22cqw #80341f,inset 0 0 0 .32cqw #d89555,0 .32cqw .15cqw #401f0e}
+#helpBook .leaf{width:50%;position:relative;border-radius:45% 55% 3% 6% / 2.7% 3.4% 3.5% 1%;background:linear-gradient(90deg,#7439104d,transparent 3%,#fffaed52 77%,#a5713714 89%,#65371333 97%,#441c0c66),repeating-linear-gradient(90deg,transparent 0 5.08cqw,#a1774212 5.08cqw calc(5.08cqw + 1px)),linear-gradient(#fff7df75,#fffaf087 55%,#fff1d562),var(--paper) left center/236% 117%;background-position:0,0,0,18% 50%;box-shadow:-.2cqw .21cqw #bf965e,-.4cqw .34cqw #f5dcbc,-.6cqw .45cqw #8e6d48,-.8cqw .61cqw #ebc996,0 .82cqw .35cqw #572412;transform:translateY(-.45cqw)}
+#helpBook .leaf.right{transform:translateY(-.45cqw) scaleX(-1)}
+#helpBook .leaf:before,#helpBook .leaf:after{content:"";position:absolute;inset:4.7% 4% 3% 4%;border:1px solid #a778356e;border-right-color:transparent;border-radius:3% 40% 38% 1% / 2% 2% 2% 2%}
+#helpBook .leaf:after{inset:5.3% 4.3% 3.6% 4.7%;opacity:.53}
+#helpBook #close{position:absolute;right:2.5%;top:3.4%;z-index:2;font-family:Georgia,serif;font-size:3.7cqw;line-height:1;color:#ffe6a2;border-radius:50%;width:4.8cqw;aspect-ratio:1;border:.18cqw solid #d19943;background:radial-gradient(circle at 50% 35%,#ad4120,#631608 70%);box-shadow:inset 0 0 0 .18cqw #642113,inset 0 0 0 .25cqw #ffd591,0 .22cqw .45cqw #3a160e99}
+#helpBook #close:hover{color:#fff}
+#helpBook #close:after{content:"";position:absolute;top:100%;width:.9cqw;height:6.8cqw;background:linear-gradient(#7a3920 10%,#e1ad52 12% 21%,#a93920 22% 31%,#e5a644 32% 37%,transparent 39%),repeating-linear-gradient(90deg,#791e0e 0 10%,#e76534 11% 23%);clip-path:polygon(37% 0,63% 0,64% 9%,95% 13%,63% 19%,85% 27%,70% 36%,100% 100%,0 94%,30% 36%,15% 27%,37% 19%,5% 13%,36% 9%)}
+#helpBook .sheets{position:absolute;inset:0 0 2%;display:grid;grid-template-columns:1fr 1fr;font-size:2cqw}
+#helpBook section{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;position:relative}
+#helpBook .verso{padding:5.5cqw 5.2cqw 5.8cqw 6.8cqw}
+#helpBook .recto{padding:6.4cqw 7.6cqw 5.8cqw 5.8cqw}
+#helpBook .headline{width:100%;display:flex;align-items:center;justify-content:space-between;font-size:1.42cqw;color:#885529;padding-inline:.4cqw}
+#helpBook .plaque{position:absolute;left:4.2%;top:13.5%;z-index:1;writing-mode:vertical-rl;padding:1.15cqw .48cqw .85cqw;letter-spacing:.24em;color:#ffe2a8;font-size:1.72cqw;border-radius:45% / 9%;background:linear-gradient(110deg,#96381c,#782111);border:.18cqw solid #b77e39;outline:1px solid #eacd99;outline-offset:-.36cqw;box-shadow:0 .3cqw .6cqw #3d20194d}
+#helpBook .plaque:after{content:"";width:.45cqw;height:4.8cqw;position:absolute;top:100%;left:42%;background:linear-gradient(#ae4020 23%,#bc7d21 24% 36%,#eac06b 38%,#ac6821);clip-path:polygon(44% 0,56% 0,57% 20%,100% 28%,65% 38%,100% 99%,0 96%,35% 38%,0 28%,43% 20%)}
+#helpBook .keyList{width:100%;padding:0 .5cqw 0 5.4cqw;display:grid;grid-template-columns:1fr;gap:.36cqw}
+#helpBook .keyList p{margin:0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a5773942;padding:.24cqw .2cqw;font:1.24cqw/1.28 "DFKai-SB","Noto Serif TC",serif;color:#54331a}
+#helpBook .keyList b{font:1.16cqw/1.22 Georgia,"Noto Serif TC",serif;color:#8e321a;letter-spacing:.03em}
+#helpBook .verse{font-size:1.38cqw;letter-spacing:.08em;color:#7a4a24}
+#helpBook .caption{color:#772914;font-size:2.85cqw;letter-spacing:.2em;text-indent:.2em;position:relative;margin:0;display:inline-flex;align-items:center}
+#helpBook .inkSeal{color:#a2341e;border:.18cqw double currentColor;outline:1px solid;outline-offset:.14cqw;font-size:1.24cqw;line-height:1.12;letter-spacing:.08em;text-indent:0;white-space:nowrap;position:absolute;left:108%;top:12%;transform:rotate(8deg);border-radius:10%;padding:.22cqw .28cqw}
+#helpBook .origin{display:flex;align-items:center;justify-content:center;gap:1.0cqw;color:#8e5326;font-size:1.52cqw;white-space:nowrap}
+#helpBook .origin svg{width:6.8cqw;height:1.9cqw;stroke:#b78947;stroke-width:1.4;fill:none}
+#helpBook .origin svg:last-child{transform:scaleX(-1)}
+#helpBook .medallion{position:relative;width:22cqw;height:22cqw;display:grid;place-items:center;border-radius:50%;border:.16cqw solid #aa7735a6;outline:1px solid #ad803e70;outline-offset:.48cqw;overflow:hidden}
+#helpBook .medallion:before{content:"";position:absolute;inset:5%;border:1px solid #af7e3959;transform:rotate(-16deg);pointer-events:none}
+#helpBook .inkland{width:118%;height:auto;display:block;mix-blend-mode:multiply;margin:0}
+#spire{display:none}
+#helpBook .prose{width:100%;padding-inline:1.0cqw;font:1.56cqw/1.74 "DFKai-SB","Noto Serif TC",serif;letter-spacing:.03em;text-align:justify;color:#49311c}
+#helpBook .folioFoot{width:100%;display:flex;align-items:center;justify-content:center;gap:1.6cqw;font-size:1.42cqw;color:#885529;letter-spacing:.12em}
+#helpBook #flip{border:1px solid #ae743d;padding:.38cqw 1.35cqw;border-radius:.4cqw;color:#7d2e18;gap:.55cqw;display:inline-flex;align-items:center}
+#helpBook #flip:hover{background:linear-gradient(105deg,#702319,#b84727 30%,#842211);color:#ffe3a2;border-color:#d49d4f}
+#helpBook #flip svg{width:1.85cqw;height:1.85cqw}
+@media(max-aspect-ratio:6/5){
+ #helpBook .folio{width:min(88vw,62vh);aspect-ratio:.64}
+ #helpBook .leaves{flex-direction:column}
+ #helpBook .leaf{width:100%;height:50%;background-size:auto,auto,auto,235% 125%}
+ #helpBook .leaf.right{transform:scaleY(-1)}
+ #helpBook .sheets{grid-template-columns:1fr;grid-template-rows:1fr 1fr;font-size:3.6cqw}
+ #helpBook #close{width:9cqw;font-size:7cqw;top:1%;right:1%}
+ #helpBook .verso{padding:5cqw 7cqw 4cqw 8cqw}
+ #helpBook .recto{padding:4cqw 8cqw 5cqw}
+ #helpBook .plaque{display:none}
+ #helpBook .keyList{padding-left:0;grid-template-columns:1fr 1fr;gap:.5cqw 2.4cqw}
+ #helpBook .keyList p{font-size:2.9cqw}
+ #helpBook .keyList b{font-size:2.7cqw}
+ #helpBook .caption{font-size:5.6cqw}
+ #helpBook .medallion{width:32cqw;height:32cqw}
+ #helpBook .prose{font-size:3.6cqw;line-height:1.45}
+ #helpBook .folioFoot{font-size:3.4cqw}
+ #helpBook #flip{padding:.8cqw 2.6cqw}
+ #helpBook #flip svg{width:3.8cqw;height:3.8cqw}
+}
+@media(max-width:880px){nav button{width:94px}.tools{gap:10px}.brand{font-size:28px}}
+@media(max-width:680px){
+.tools button,#help{width:36px;height:36px}.tools svg,#help svg{width:24px;height:24px}.brand{font-size:22px;gap:3px;letter-spacing:1px}.tools button:before,#help:before{box-shadow:none}
+.hanging{transform:scale(.78);transform-origin:top}nav{bottom:17px;padding:3px;gap:0}nav button{width:min(27vw,93px);font-size:15px;letter-spacing:0;gap:3px;height:40px}nav button svg{width:25px}#place{font-size:16px}
+}
+@media(max-height:530px){.hanging{display:none}}
+@media(max-width:680px),(max-height:530px){.inkland{height:52px}.pages:before,.pages:after{display:none}dialog{max-height:87vh;overflow:auto}}
+@media(max-width:530px){.tools{gap:5px}.tools button{width:31px;height:31px}.tools svg{width:21px;height:21px}.brand{font-size:18px}dialog{max-height:85vh;overflow:auto}} </style><svg style="position:absolute;width:0;height:0"><defs><symbol id="glyph-moon" viewBox="0 0 40 40"><path d="M30 24A14 14 0 0 1 17 5a14 14 0 1 0 16 22M6 27h15q5-1 3-4t-5 0q-2-6-6-2m-8 9h11M28 5q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6Z"/></symbol><symbol id="glyph-sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="6" opacity=".5"/><path transform="rotate(0 20 20)" d="M20 8l-1.5-2 1.5-3 1.5 3Z"/><path transform="rotate(45 20 20)" d="M20 8l-1.5-2 1.5-3 1.5 3Z"/><path transform="rotate(90 20 20)" d="M20 8l-1.5-2 1.5-3 1.5 3Z"/><path transform="rotate(135 20 20)" d="M20 8l-1.5-2 1.5-3 1.5 3Z"/><path transform="rotate(180 20 20)" d="M20 8l-1.5-2 1.5-3 1.5 3Z"/><path transform="rotate(225 20 20)" d="M20 8l-1.5-2 1.5-3 1.5 3Z"/><path transform="rotate(270 20 20)" d="M20 8l-1.5-2 1.5-3 1.5 3Z"/><path transform="rotate(315 20 20)" d="M20 8l-1.5-2 1.5-3 1.5 3Z"/></symbol><symbol id="glyph-sound" viewBox="0 0 40 40"><path d="M6 30 26 10l4 4-20 20-5 1ZM23 13l4 4M12 24l4 4M9 27l4 4M30 14l4-3m-8-1 3-5m-1 7 6-6M23 28h10q4-1 2-4-1-2-4 0-2-4-5-2m-6 9h10M4 14h9q5-1 2-4-2-2-4 0-1-4-4-3M6 17h5"/></symbol><symbol id="glyph-full" viewBox="0 0 40 40"><path d="M6 16V6h10l-4 4H10v2Zm18-10h10v10l-4-4v-2h-2ZM6 24v10h10l-4-4H10v-2Zm18 10h10V24l-4 4v2h-2ZM20 12l8 8-8 8-8-8Z"/><path d="M20 17l3 3-3 3-3-3Z" fill="currentColor"/></symbol><symbol id="glyph-tour" viewBox="0 0 40 40"><circle cx="20" cy="19" r="14"/><path d="M4 29l9-13 4 5 6-10 13 18M9 23l4-1 2 2 2-3m3-5 3 2 2-2M3 29h12q4 0 3-3t-4 0m9 3h14M10 32h10m2 0h8"/><circle cx="13" cy="11" r="2" fill="currentColor"/></symbol><symbol id="glyph-walk" viewBox="0 0 40 40"><path d="M16 5q7 4 7 9l-2 2 2 6q-3 5-1 11-7 2-16-4 8-2 10-11l-2-2-6 5-4-4q6 0 11-6l2-1Zm6 10 7 4 6-1-4 5-9-3M14 21l6 1m-8 9 5-5m4 3q4 5 10 5m-18-2-3 4M18 9Q11 4 6 9m10 2Q9 7 3 12M28 10l6 26"/><circle cx="28" cy="9" r="1.6"/></symbol><symbol id="glyph-fly" viewBox="0 0 40 40"><path d="M11 24 28 6l8-2-2 8-18 17ZM14 26 32 8M7 20l3 1q1 9 10 9l1 3M12 28l-6 6-2-2 6-6m-4 8q5 4 9 1M3 17h11q5-1 3-4t-5 0q-1-5-5-2M23 26h11q4 0 2-3t-4 0m-7 6h7"/></symbol><symbol id="glyph-help" viewBox="0 0 40 40"><path d="M4 8q9-3 16 2 7-5 16-2v23q-9-3-16 2-7-5-16-2ZM20 10v23M8 13l8 1m-8 4 8 1m-8 4 6 1m13-11v12m4-13v9M24 14v7"/></symbol><symbol id="glyph-place" viewBox="0 0 40 40"><path d="M3 32h34M7 32V17m26 15V17M4 17q8 1 16-9 8 10 16 9l-4 4H8Zm16-9V4m-4 2h8M10 17h20m-18 4v11m16 0V21m-12 9v-5h8v5"/></symbol><symbol id="glyph-knot" viewBox="0 0 40 40"><path d="M20 9c-7-6 7-6 0 0L9 20c-8 7-8-7 0 0l11 11c7 7-7 7 0 0l11-11c8-7 8 7 0 0L20 9ZM14 14v12h12V14ZM10 17q-6-10 4-5l14 14q6 10-4 4L10 17Zm20 0q6-10-4-5L12 26q-6 10 4 4L30 17Z"/></symbol><symbol id="glyph-window" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><circle cx="20" cy="20" r="16.3"/><path d="M9 9h22v22H9ZM4 20l16-16 16 16-16 16ZM9 15h6V9m10 0v6h6m0 10h-6v6m-10 0v-6H9M15 20l5-5 5 5-5 5Z"/></symbol><symbol id="glyph-close" viewBox="0 0 40 40"><path d="m12 12 16 16m0-16L12 28"/><circle cx="20" cy="20" r="16"/></symbol></defs></svg><style>
+@media(max-width:430px){.brand{font-size:17px}.tools{gap:4px}.tools button{width:29px;height:29px}} </style><canvas></canvas><div class="shade"></div>
+<header><div class="brand"><span class="seal">凌霄</span>雲上仙境</div><div class="tools">
+<button id="town" data-label="柳津鎮" title="前往柳津鎮（快捷鍵 J 可切換煙波渡）" aria-label="柳津鎮"><svg viewBox="0 0 40 40"><path d="M4 25h32l-5 6H10zM12 24V10l9-6 8 6v13M5 14q15 2 16-10 1 12 14 10M5 35q5-3 10 0t10 0 10 0M17 16v8m8-8v8"/></svg></button><button id="valley" data-label="白蘋溪" aria-label="白蘋溪" title="前往白蘋溪（快捷鍵 G 可切換松雲關）"><svg viewBox="0 0 40 40"><use href="#glyph-tour"/></svg></button><button id="palace" data-label="雲樂臺" aria-label="雲樂臺" title="前往雲樂臺（快捷鍵 H 可切換殿前）"><svg viewBox="0 0 40 40"><use href="#glyph-place"/></svg></button><button id="light" data-label="日夜" title="日夜切換 L" aria-label="日夜切換"></button>
+<button id="sound" data-label="絲竹" title="絲竹配樂 · 點擊開關 · B 切換曲目" aria-label="絲竹配樂"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#glyph-sound"/></svg></button>
+<button id="full" title="全螢幕" aria-label="全螢幕"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#glyph-full"/></svg><span class="hanging"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#glyph-knot"/></svg></span></button>
+</div></header>
+<footer><div class="row" id="place"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#glyph-place"/></svg><span>漱玉橋</span></div><div class="row" id="tips"><span>WASD / ↑↓←→ 移動 · V 視角</span><button id="fish" aria-label="觀魚" title="觀魚 I"><svg viewBox="0 0 40 40"><path d="M4 20Q16 5 30 20L37 13V27L30 20Q16 35 4 20ZM14 14q5 6 0 12M13 14Q19 6 24 14M12 31q7-1 12 0t10-1"/><circle cx="10" cy="19" r="1.3"/></svg></button><button id="help" title="操作說明" aria-label="操作說明"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#glyph-help"/></svg></button></div></footer>
+<nav>
+<button id="tour" class="active"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#glyph-tour"/></svg>遊覽</button>
+<button id="walk"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#glyph-walk"/></svg>漫步</button>
+<button id="fly"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#glyph-fly"/></svg>御劍</button>
+</nav>
+<style>
+ #arts{position:fixed;right:3.2%;bottom:112px;display:flex;gap:7px}
+ #arts button{color:#ffdfaa;font:17px DFKai-SB,serif;padding:7px 13px;border-radius:28px;background:linear-gradient(#183638e8,#0d1822ef);border:1px solid #cfa564;box-shadow:0 2px 9px #140e0a66}
+ #arts samp{font:inherit}
+ @media(max-width:1080px) and (min-height:511px){#arts{bottom:158px}}
+ @media(max-width:739px) and (min-height:511px){#arts{bottom:184px}}#arts button:hover{background:#872c1e}
+ #arts span{font:15px Georgia;color:#ffe9bc;border:1px solid #bd9757;border-radius:50%;width:22px;line-height:21px;background:#792e23}
+ body:has(#dialogueBox.open) #arts,body.resonance #arts,body:has(#tour.active) #arts{display:none}
+ @media(pointer:coarse){#arts{bottom:242px}}
+ @media(max-height:510px){#arts{bottom:auto;top:26%;flex-direction:column}}
+ </style><div id="arts"><button data-skill="1"><span>1</span><samp id="fishSkill">喚鯉</samp></button><button data-skill="2"><span>2</span><samp id="fireSkill">鳳凰</samp></button></div><div id="mobile"><div id="stick"><i></i></div><div id="lift"><button data-k="KeyE">升</button><button data-k="KeyQ">降</button></div></div>
+<div id="notice"></div>
+<dialog id="helpBook" aria-label="行遊手札" onclick="if(event.target===this)this.close()">
+<div class="folio">
+<div class="leaves"><div class="leaf left"></div><div class="leaf right"></div></div>
+<button id="close" type="button" aria-label="合上手札" onclick="document.getElementById('helpBook').close()"><span>×</span></button>
+<div class="sheets">
+<section class="verso">
+<div class="headline"><span>行遊手札</span><span>凌霄山 · 操作一覽</span></div>
+<div class="plaque">行遊</div>
+<div class="keyList">
+<p>環顧四周<b>拖曳畫面</b></p><p>移動 · 加速<b>WASD / ↑↓←→　Shift</b></p><p>交談 · 切換角色<b>E　C</b></p><p>第一 / 第三人稱<b>V　滾輪縮放</b></p><p>御劍 · 落地<b>F</b></p><p>上升 · 下降<b>E　Q</b></p><p>御劍引路 · 遊歷卷<b>N　K</b></p><p>重播 · 暫停<b>T　空白鍵</b></p><p>日夜 · 切換曲目<b>L　B（音樂鈕開關）</b></p><p>溪畔喚鯉 · 鳳凰焰<b>1　2 / X</b></p><p>取物 · 觀魚圖鑑<b>Z　I</b></p><p>柳津鎮 · 煙波渡<b>J</b></p><p>白蘋溪 · 松雲關<b>G</b></p><p>殿前 · 雲樂臺 · 湖畔<b>H　R</b></p>
+</div>
+<div class="verse">自在漫遊　・　御劍乘風</div>
+</section>
+<section class="recto">
+<h2 class="caption"><span id="chapter">月下雙亭</span><span class="inkSeal">凌霄</span></h2>
+<div class="origin"><svg viewBox="0 0 88 24"><path d="M1 16h49q9 0 9-7t-7-6q-5 0-5 4t5 3M44 10H32q-7 0-6-5t7-1M12 21h51q9 0 9-7t-6-6q-5 0-4 5t5 1M76 15h11"/></svg>仙 境 手 記<svg viewBox="0 0 88 24"><path d="M1 16h49q9 0 9-7t-7-6q-5 0-5 4t5 3M44 10H32q-7 0-6-5t7-1M12 21h51q9 0 9-7t-6-6q-5 0-4 5t5 1M76 15h11"/></svg></div>
+<div class="medallion"><svg class="inkland" viewBox="0 0 280 88" aria-hidden="true">
+<defs><linearGradient id="haze" x2="0" y2="1"><stop stop-color="#647976"/><stop offset="1" stop-color="#d7c9ae" stop-opacity="0"/></linearGradient></defs>
+<circle cx="174" cy="27" r="18" fill="#d28a62" opacity=".78" stroke="none"/>
+<g fill="url(#haze)" stroke="none"><path opacity=".54" d="M0 70Q26 43 39 43L54 22 70 38 88 15 95 14 116 39 125 44 148 24 183 53 199 47 212 21 230 15 252 47 280 61V80H0Z"/><path d="M0 72L22 48 39 55 61 33 68 32 90 61 109 56 119 47 146 70 185 68 226 53 250 29 256 31 280 60V86H0Z"/></g>
+<g stroke="#555949" stroke-width="1.1"><path d="M15 74h43l7-3h43m-77 7h54m5 2h68m15-5h80m-53 4h33M50 14q4 0 5 3 2-5 7-4m-21 7q3-1 5 2 1-4 5-4"/>
+<g transform="translate(154 60)"><path d="M-21 10h42M-13 8v-15h26V8M-8 8V-5M8 8V-5M-15 7h30M0-24v5"/><path fill="#725e48" d="M-23-11Q-13-7 0-21 13-7 23-11L15-7H-15Z"/><path id="spire" fill="#725e48" d="M-10-18V-28L-17-31Q-5-31 0-40 5-31 17-31L10-28V-18M-7-35V-43L-12-46Q-4-46 0-55 4-46 12-46L7-43V-35"/></g></g></svg></div>
+<article id="story" class="prose">從湖畔踏上漱玉橋，走到橋中央的岔路。向左是映星閣，向右是攬月亭。<br>入亭後回頭看，對岸的月燈恰好映在水面上。</article>
+<div class="folioFoot"><span id="helpPageNum">第 壹 頁　・　共 參 頁</span><button id="flip" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#glyph-window"/></svg>下一頁</button></div>
+</section>
+</div></div></dialog>
+<script>
+const flip=document.getElementById('flip'),story=document.getElementById('story'),chapter=document.getElementById('chapter'),helpPageNum=document.getElementById('helpPageNum')
+const pages=[
+ {title:'月下雙亭',num:'壹',spire:false,html:story.innerHTML},
+ {title:'雲上尋塔',num:'貳',spire:true,html:'穿過雲天門，登上石階便是凌霄殿。面向主殿，右方最高的建築是望月塔。<br>切換御劍，升到塔頂，便能俯瞰整座湖心庭院與層層遠山雲海。'},
+ {title:'仙境奇遇',num:'參',spire:true,html:'按 K 開啟遊歷卷，切換「寶物」查看收集進度。漱玉橋與蕭燼結伴後，按 G 到白蘋溪。按 F 御劍、N 引路，集齊三張淨塵符後與小孤童交談。<br>按 B 切換古琴、笛子與琵琶合鳴，按 C 隨時在已結伴角色之間切換操控！'}
+]
+let pageIdx=0
+flip.onclick=()=>{
+ pageIdx=(pageIdx+1)%pages.length
+ const pg=pages[pageIdx]
+ document.querySelector('#spire').style.display=pg.spire?'inline':'none'
+ chapter.textContent=pg.title
+ story.innerHTML=pg.html
+ helpPageNum.textContent='第 '+pg.num+' 頁　・　共 參 頁'
+ flip.lastChild.nodeValue=pageIdx===pages.length-1?'回首頁':'下一頁'
+}
+</script>
+<style>
+#fish{color:#ffe8b2;width:44px;height:44px;border-radius:50%;border:1px solid #e7c486;outline:1px solid #bc9157;outline-offset:-4px;background:#192631e8}#fish svg{width:32px;height:32px}
+#pond{width:min(770px,89vw);background:radial-gradient(ellipse at 45% 25%,#36737b,#102b37 70%,#061824);color:#ffe1a1;overflow:hidden;border:4px double #c89e62;box-shadow:0 8px 48px #080f19}
+#pond h2{justify-content:center;color:#ffe4af;margin:10px 0 0}#pond canvas{position:static;width:100%;height:auto;aspect-ratio:2.2;display:block}
+#pond .row{justify-content:center;gap:12px}
+#pond button{border:1px solid #be9859;border-radius:3px;padding:6px 18px}
+#pond button[aria-pressed=true]{background:#843622;color:#fff4cf}#pond small{display:block;text-align:center;font:13px "Microsoft JhengHei";margin:13px;color:#d2e5e1}
+#pond .dismiss{position:absolute;top:12px;right:12px;padding:2px;border-radius:50%}
+@media(max-width:1000px){#tips span{display:none}}
+@media(max-width:700px){#fish{height:34px;width:34px}}
+#talkPrompt{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(8px);opacity:0;pointer-events:none;transition:.25s;padding:8px 20px;border-radius:26px;background:linear-gradient(180deg,#1f2d36eb,#0d171ff2);border:1px solid #ecc681;box-shadow:0 4px 18px #080d14a8;color:#fff2cc;font:15px "Noto Serif TC","Microsoft JhengHei",serif;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;gap:8px;z-index:8}
+body:has(#dialogueBox.open) :is(#talkPrompt,header,nav,footer,#mobile,#notice){display:none}
+body:has(#dialogueBox.open) #dialogueBox{bottom:4%}
+#talkPrompt.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#talkPrompt:hover{background:linear-gradient(180deg,#8c341f,#591c15);color:#ffe8ad}
+#talkPrompt i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f2c977;box-shadow:0 0 8px #f2c977}
+#dialogueBox{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);width:min(710px,93vw);opacity:0;pointer-events:none;transition:.28s;padding:16px 22px 14px;border-radius:8px;background:linear-gradient(180deg,#17232cf2,#0c141cf8);border:1.5px solid #e7c079;outline:1px solid #7d582f;outline-offset:3px;box-shadow:0 12px 36px #060a10cc;color:#fff6e2;cursor:pointer;z-index:12;display:flex;align-items:flex-start;gap:18px}
+#dialogueBox.open{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.dlg-avatar-wrap{flex:0 0 88px;width:88px;height:88px;border-radius:50%;padding:3px;background:linear-gradient(145deg,#f8dc98,#9e6f31 55%,#f3d185);box-shadow:0 0 18px #f2c46d44,inset 0 0 6px #00000099;overflow:hidden;position:relative;margin-top:2px}
+#dlgAvatar{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;border:1.5px solid #16222c}
+#dlgAvatar[data-role=child]{transform:scale(1.19);transform-origin:50% 25%}
+#dlgAvatar[data-role=poorkid]{transform:scale(1.32);transform-origin:50% 13%}
+#dlgAvatar[data-role=lord]{transform:scale(1.38);transform-origin:50% 81%}
+.dlg-avatar-wrap:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #d8b06a;box-shadow:inset 0 0 0 1px #2c2015;pointer-events:none}
+.dlg-body{flex:1;min-width:0}
+@media(max-width:600px){.dlg-avatar-wrap{flex:0 0 64px;width:64px;height:64px}#dialogueBox{gap:12px;padding:12px 14px}}
+.dlg-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.dlg-seal{width:26px;height:26px;display:grid;place-items:center;font:bold 14px DFKai-SB,serif;border-radius:3px;outline:1px solid #f7d996;outline-offset:-2px}
+.dlg-seal.lord{background:#8f2419;color:#ffe4a3}
+.dlg-seal.heroine{background:#235b61;color:#fff5d8}
+.dlg-seal.child{background:#a66c1f;color:#fff8dc}
+.dlg-seal.poorkid{background:#6b5542;color:#f5e4c8}
+.dlg-seal.sage{background:#2d5a52;color:#f6e7b8}
+.dlg-seal.scholar{background:#2b4363;color:#e6f0ff}
+.dlg-seal.maid{background:#3e6e58;color:#fff5da}
+#dlgName{font:bold 21px DFKai-SB,"Noto Serif TC",serif;letter-spacing:4px;color:#f6d591}
+#dlgText{font:16px/1.8 "Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","Songti TC","PMingLiU","新細明體","MingLiU","SimSun",serif;min-height:54px;letter-spacing:.8px;color:#fff8e8}
+.dlg-foot{display:flex;justify-content:flex-end;margin-top:6px}
+#dlgNext{font:13px "Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","Songti TC","PMingLiU","新細明體","MingLiU","SimSun",serif;color:#e6c27e;opacity:.88;letter-spacing:1px}
+#dlgChoices{display:none;flex-wrap:wrap;gap:9px;margin-top:12px}
+#dlgChoices button{padding:7px 15px;border:1px solid #d9b26a;border-radius:4px;background:linear-gradient(180deg,#253640,#142028);color:#ffefc9;font:14px "Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","Songti TC","PMingLiU","新細明體","MingLiU","SimSun",serif;letter-spacing:1.5px}
+#dlgChoices button:hover{background:linear-gradient(180deg,#9b3922,#661f18);color:#fff7df;border-color:#ffdb92}
+body.resonance :is(nav,footer,header,#travelTools,#notice,#mobile,#trailGuide){display:none}
+body.resonance #dialogueBox{bottom:3%;align-items:center;background:linear-gradient(110deg,#0d1e2ede,#101729e8);padding:11px 20px}
+body.resonance .dlg-foot{position:absolute;right:16px;top:13px}
+body.resonance #dlgText{min-height:0}
+body.resonance .dlg-avatar-wrap{flex-basis:68px;width:68px;height:68px}
+@media(max-width:600px){body.resonance .dlg-foot{display:none}body.resonance #dialogueBox{padding:8px}}
+#trailGuide{position:fixed;left:3.2%;top:132px;color:#ffedc8;background:linear-gradient(90deg,#101d27de,#101d27a1,transparent);padding:6px 30px 7px 11px;line-height:1.65;font:14px/1.65 "Microsoft JhengHei",sans-serif;white-space:pre-line;text-shadow:0 1px 3px #061015;border-left:2px solid #c3a166;pointer-events:none;z-index:3}
+#trailGuide:empty,body:has(#dialogueBox.open) #trailGuide{display:none}
+
+#notice{max-width:86vw;white-space:normal;text-align:center;pointer-events:none;z-index:16}
+#talkPrompt{max-width:93vw;font-size:15px}
+@media(min-width:740px){
+ #talkPrompt{left:50%;right:auto;max-width:45vw;transform:translate(-50%,8px)}
+ #talkPrompt.show{transform:translate(-50%,0)}
+}
+#dialogueBox{box-sizing:border-box;max-height:68vh;overflow:auto}
+@media(max-width:700px){#trailGuide{font-size:12px;max-width:80vw}#trailGuide{top:119px}#talkPrompt{font-size:12px}#dlgText{font-size:14px}#dlgChoices button{font-size:13px;padding:6px}}
+</style><dialog id="pond"><h2>水族圖鑑</h2><button class="dismiss" aria-label="關閉觀魚" onclick="this.parentElement.close()"><svg viewBox="0 0 40 40"><use href="#glyph-close"/></svg></button><canvas></canvas><div class="row"><button data-fish>錦鯉</button><button data-fish>鱖魚</button></div><small>左右拖曳，轉動魚身</small></dialog>
+<div id="travelTools">
+ <button id="questBtn" type="button" title="遊歷卷（K）"><svg viewBox="0 0 24 24"><path d="M2 4Q7 2 12 5Q17 2 22 4V20Q17 18 12 21Q7 18 2 20ZM12 5V21M5 8L9 9M5 12L9 13M16 8V14M19 7V12"/></svg>遊歷卷<span id="questCount">0/6</span></button>
+ <button id="bagBtn" type="button"><svg viewBox="0 0 24 24"><path d="M8 7L6 2L10 3L12 1L14 3L18 2L16 7Q30 23 12 22Q-6 23 8 7ZM7 7H17M8 9H16L21 11M9 15L12 12L15 15L12 18Z"/></svg>寶物<span id="bagCount">0</span></button>
+ </div><div id="trailGuide"></div>
+<button id="talkPrompt" type="button"><i></i><span>按 E 交談 · 蕭燼</span></button>
+<div id="dialogueBox" role="region" aria-label="角色對話"><div class="dlg-avatar-wrap"><img id="dlgAvatar" alt="角色頭像"></div><div class="dlg-body"><div class="dlg-head"><span id="dlgBadge" class="dlg-seal lord">玄</span><span id="dlgName">蕭燼</span></div><div id="dlgText"></div><div id="dlgChoices"></div><div class="dlg-foot"><span id="dlgNext">點擊或按空白鍵繼續 ▾</span></div></div></div>
+<script src="app.js"></script></html>
