@@ -265,4 +265,78 @@ body.resonance .dlg-avatar-wrap{flex-basis:68px;width:68px;height:68px}
  </div><div id="trailGuide"></div>
 <button id="talkPrompt" type="button"><i></i><span>按 E 交談 · 蕭燼</span></button>
 <div id="dialogueBox" role="region" aria-label="角色對話"><div class="dlg-avatar-wrap"><img id="dlgAvatar" alt="角色頭像"></div><div class="dlg-body"><div class="dlg-head"><span id="dlgBadge" class="dlg-seal lord">玄</span><span id="dlgName">蕭燼</span></div><div id="dlgText"></div><div id="dlgChoices"></div><div class="dlg-foot"><span id="dlgNext">點擊或按空白鍵繼續 ▾</span></div></div></div>
-<script src="app.js"></script></html>
+<style>
+#palm{display:none}#palm button:disabled{opacity:.5}html[data-touch] #dlgNext{font-size:0}html[data-touch] #dlgNext:after{content:"點按繼續 ▾";font-size:13px}
+#paths{background:linear-gradient(145deg,#263b42,#101d29);color:#ffe7b2;border:1px solid #bb9058;border-radius:12px;width:min(410px,90vw);max-height:88dvh;overflow:auto;padding:16px;font:17px DFKai-SB,serif}
+#paths::backdrop{background:#08152099}
+#paths section{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#paths p{font:14px/1.6 sans-serif;color:#f0e4cf;margin:12px 0}
+#paths button,#palm button{justify-content:center;color:#ffe7b2;border:1px solid #bc985e;background:linear-gradient(#293e49f5,#0f1e29f5);border-radius:25px;padding:0 12px;min-height:42px;font:16px DFKai-SB,serif}
+#paths button{padding:0 3px;border-radius:7px}
+#palm button.on,#paths button:active{background:#853425}
+html[data-touch] body{overscroll-behavior:none;touch-action:manipulation}
+html[data-touch] :is(#tips span,.hanging,#arts span){display:none}
+html[data-touch] #mobile{display:flex;bottom:100px}
+html[data-touch] #palm{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:107px;gap:7px;white-space:nowrap}
+html[data-touch] #talkPrompt{bottom:165px;max-width:52vw;white-space:normal}
+html[data-touch] #arts{bottom:225px;top:auto}
+html[data-touch] #lift{white-space:nowrap}
+html[data-touch] #lift button{display:inline-flex;justify-content:center;background:#142731db;color:#ffdf9f}
+html[data-touch] #dialogueBox{max-height:86dvh;overflow-y:auto;touch-action:pan-y}
+html[data-touch] #dlgChoices button{min-height:38px}
+html[data-touch] #notice{top:35%;width:max-content;max-width:72vw}
+html[data-touch] body:has(#dialogueBox.open) :is(#mobile,#palm),html[data-touch] body.resonance :is(#mobile,#palm),html[data-touch] body:has(#tour.active) #palm button:not(#morePaths){display:none}
+html[data-touch] button{touch-action:manipulation}
+html[data-touch] #mobile button{touch-action:none}
+@media(max-width:1050px),(max-height:600px){
+ html[data-touch] header{top:10px;left:12px;right:12px}
+ html[data-touch] .tools{gap:8px}
+ html[data-touch] .tools button,html[data-touch] #help{width:37px;height:37px}
+ html[data-touch] .tools button:before,html[data-touch] #help:before{display:none}
+ html[data-touch] .tools svg{width:23px;height:23px}
+ html[data-touch] .tools button[data-label]:after{display:block;top:100%;font-size:10px;letter-spacing:0;padding:1px 2px}
+ html[data-touch] .brand{font-size:21px}
+ html[data-touch] body #travelTools{top:52px;left:12px;gap:4px}
+ html[data-touch] body #travelTools button{font-size:13px;padding:5px 8px;min-height:32px;letter-spacing:0}
+ html[data-touch] #trailGuide{top:87px;left:10px;font-size:12px;max-width:53vw;padding:3px 8px;line-height:1.45}
+ html[data-touch] nav{bottom:11px;padding:2px;gap:0}
+ html[data-touch] nav button{width:min(25vw,92px);height:39px;font-size:15px;gap:3px;letter-spacing:0}
+ html[data-touch] nav svg{width:21px}
+ html[data-touch] footer{bottom:11px}
+ html[data-touch] #place{font-size:14px}
+ html[data-touch] #mobile{bottom:62px;left:8px;right:8px}
+ html[data-touch] #palm{bottom:64px;gap:4px}
+ html[data-touch] #palm button{font-size:15px;padding:0 10px;min-height:39px}
+ html[data-touch] #talkPrompt{bottom:112px;font-size:14px;min-height:38px;padding:5px 12px}
+ html[data-touch] #arts{bottom:153px;right:12px;gap:4px;flex-direction:column}
+ html[data-touch] #arts button{min-height:37px;padding:5px 10px}
+ html[data-touch] #arts samp{font-size:14px}
+ html[data-touch] #notice{font-size:12px;top:40%}
+}
+@media(max-width:550px){
+ html[data-touch] header .brand{display:none}
+ html[data-touch] header .tools{width:100%;justify-content:space-between}
+ html[data-touch] body #travelTools{top:74px}
+ html[data-touch] #trailGuide{top:113px;max-width:94vw}
+ html[data-touch] footer{bottom:114px;left:50%;transform:translateX(-50%);width:max-content}
+ html[data-touch] #place{display:none}
+ html[data-touch] #mobile{bottom:154px}
+ html[data-touch] #arts{bottom:254px}
+ html[data-touch] #talkPrompt{bottom:265px;left:10px;transform:none;max-width:62vw}
+ html[data-touch] #lift button{margin:2px}
+}
+@media(max-height:390px){
+ html[data-touch] #arts{bottom:131px}
+ html[data-touch] #stick{width:72px;height:72px}
+ html[data-touch] #mobile{bottom:48px}
+ html[data-touch] #notice{top:44%}
+}
+</style>
+<div id="palm"><button id="pathGuide">引路</button><button id="swapRole">換人</button><button id="morePaths">行旅</button></div>
+<dialog id="paths" aria-label="行旅選單"><section>
+<button data-go="bridge">漱玉橋</button><button data-go="valley">白蘋溪</button><button data-go="town">柳津鎮</button>
+<button data-go="hall">雲樂臺</button><button data-go="plaza">殿前大陣</button><button data-go="ferry">煙波渡</button>
+<button data-go="view">換視角</button><button data-go="track">換曲</button><button data-go="close">返回</button></section>
+<p>左手搖桿移動，右手拖曳轉向。靠近人物或物件，點提示互動。點「引路」自動御劍，推搖桿取消，點「漫步」落地。阿芽需先換人才能御劍。</p></dialog>
+
+<script src="app.js?v=a2a49fd2"></script></html>
